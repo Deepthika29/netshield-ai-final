@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./AlertManagement.css";
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const SEVERITIES = ["Medium", "High", "Critical"];
 const STATUSES = ["New", "Acknowledged", "Under Investigation", "Escalated", "Resolved", "Closed"];
 const headersFor = (token, json = false) => ({
@@ -130,7 +130,7 @@ export default function AlertManagement({ token, roleId }) {
 
   useEffect(() => {
     if (!token || !("WebSocket" in window)) return undefined;
-    const socket = new WebSocket(`ws://127.0.0.1:8000/alerts/ws?token=${encodeURIComponent(token)}`);
+    const socket = new WebSocket(`${API.replace(/^http/, "ws")}/alerts/ws?token=${encodeURIComponent(token)}`);
     socket.onmessage = () => load(true);
     return () => socket.close();
   }, [token, load]);

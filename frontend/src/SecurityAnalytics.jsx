@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import "./SecurityAnalytics.css";
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const fmt = (value, suffix = "") => value === null || value === undefined ? "—" : `${value}${suffix}`;
 const number = (value) => Number(value || 0).toLocaleString();
 const duration = (value) => value === null || value === undefined ? "Not enough timestamp data" : value < 60 ? `${value} min` : `${(value / 60).toFixed(1)} hrs`;

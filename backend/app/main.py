@@ -1,4 +1,5 @@
 
+import os
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi import _rate_limit_exceeded_handler
@@ -53,6 +54,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
         "http://localhost:5179",
         "http://127.0.0.1:5179",
+        *[origin.strip() for origin in os.getenv("FRONTEND_ORIGIN", "").split(",") if origin.strip()],
     ],
     allow_credentials=True,
     allow_methods=["*"],
